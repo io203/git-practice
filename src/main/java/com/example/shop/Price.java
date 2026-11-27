@@ -5,7 +5,7 @@ public final class Price {
     private Price() {
     }
 
-    // 할인 가격 계산
+    // 할인 가격 계산- test
     public static long discountPrice(long price, double rate) {
         if (price < 0) {
             throw new IllegalArgumentException("price must be >= 0");
@@ -19,6 +19,8 @@ public final class Price {
     // 회원 등급별 할인율
     public static double memberRate(String grade) {
         switch (grade) {
+            case "PLATINUM":
+                return 0.15;
             case "GOLD":
                 return 0.1;
             case "SILVER":

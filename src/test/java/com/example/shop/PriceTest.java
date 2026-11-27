@@ -33,4 +33,10 @@ class PriceTest {
         assertEquals(0.05, Price.memberRate("SILVER"));
         assertEquals(0, Price.memberRate("BRONZE"));
     }
+
+    @Test
+    @DisplayName("PLATINUM 할인율")
+    void platinum() {
+        assertEquals(0.15, Price.memberRate("PLATINUM"));
+    }
 }
