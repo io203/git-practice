@@ -1,0 +1,12 @@
+# 빌드 산출물 (컴파일 결과·테스트·커버리지 리포트)
+target/
+
+# 비밀 정보
+.env
+.env.*
+!.env.example
+
+# OS·에디터
+.DS_Store
+.idea/
+*.iml
