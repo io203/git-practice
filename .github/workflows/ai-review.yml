@@ -1,0 +1,29 @@
+name: AI Review
+
+on:
+  pull_request:
+    branches: [develop]           # develop으로 향하는 PR이 열리거나 커밋이 추가될 때
+
+permissions:
+  contents: read                  # 코드 읽기
+  pull-requests: write            # PR에 코멘트 쓰기
+
+jobs:
+  ai-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}   # PR이 아닌 develop 쪽 코드로 스크립트 실행 (보안)
+          fetch-depth: 0                                   # diff 계산에 전체 이력 필요
+
+      - name: OpenAI 리뷰 → PR 코멘트
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6.1-sol' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}   # 외부 입력은 run에 직접 쓰지 않고 env로
+        run: python3 .github/scripts/ai_review.py
