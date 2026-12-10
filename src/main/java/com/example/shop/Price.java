@@ -27,4 +27,9 @@ public final class Price {
                 return 0;
         }
     }
+
+    // 구매 금액의 1% 포인트 적립
+    public static double earnPoints(long price) {
+        return price * 0.01;
+    }
 }

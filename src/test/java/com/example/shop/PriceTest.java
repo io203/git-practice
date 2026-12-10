@@ -1,7 +1,6 @@
 package com.example.shop;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -32,5 +31,11 @@ class PriceTest {
         assertEquals(0.1, Price.memberRate("GOLD"));
         assertEquals(0.05, Price.memberRate("SILVER"));
         assertEquals(0, Price.memberRate("BRONZE"));
+    }
+
+    @Test
+    @DisplayName("구매 금액의 1% 적립")
+    void earn1Percent() {
+        assertEquals(100, Price.earnPoints(10000));
     }
 }
